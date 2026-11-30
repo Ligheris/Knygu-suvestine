@@ -1,7 +1,7 @@
 const db = require('./connection');
 
 const BOOK_SELECT = `
-SELECT Knygos.knygos_id, Knygos.pavadinimas, Knygos.ISBN, Knygos.leidimo_metai,
+  SELECT Knygos.knygos_id, Knygos.pavadinimas, Knygos.ISBN, Knygos.leidimo_metai,
          Knygos.autoriaus_id, Knygos.zanro_id,
          Autoriai.vardas AS autoriaus_vardas, Autoriai.pavarde AS autoriaus_pavarde,
          Zanrai.zanro_pavadinimas,
@@ -12,10 +12,10 @@ SELECT Knygos.knygos_id, Knygos.pavadinimas, Knygos.ISBN, Knygos.leidimo_metai,
   FROM Knygos
   JOIN Autoriai ON Knygos.autoriaus_id = Autoriai.autoriaus_id
   JOIN Zanrai ON Knygos.zanro_id = Zanrai.zanro_id
-  `;
+`;
 
 function getBooks() {
-    return db.prepare(`${BOOK_SELECT} ORDER BY Knygos.pavadinimas`).all();
+  return db.prepare(`${BOOK_SELECT} ORDER BY Knygos.pavadinimas`).all();
 }
 
 function getBookById(id) {
