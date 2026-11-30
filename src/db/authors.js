@@ -16,6 +16,7 @@ function updateAuthor(id, { vardas, pavarde }) {
   return db.prepare('UPDATE Autoriai SET vardas = ?, pavarde = ? WHERE autoriaus_id = ?').run(vardas, pavarde, id);
 }
 
+// Išmeta klaidą, jei autorius turi knygų
 function deleteAuthor(id) {
   return db.prepare('DELETE FROM Autoriai WHERE autoriaus_id = ?').run(id);
 }
