@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statistika ir ataskaita | Knygų suvestinė</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+  <main>
+    <h1>Katalogo statistika ir suvestinė</h1>
+    <p class="pastaba">Suvestinė sugeneruota iš duomenų bazės: <%= sugeneruota %></p>
+
+    <section aria-labelledby="rodikliai-antraste">
+      <h2 id="rodikliai-antraste">Pagrindiniai rodikliai</h2>
+      <div class="statistika-tinklelis">
+        <div class="statistika-kortele">
+          <span class="statistika-etikete">Viso knygų</span>
+          <strong class="statistika-reiksme"><%= stats.visoKnygu %></strong>
+        </div>
+        <div class="statistika-kortele">
+          <span class="statistika-etikete">Prieinamos knygos</span>
+          <strong class="statistika-reiksme prieinama"><%= stats.prieinamuKnygu %></strong>
+        </div>
+        <div class="statistika-kortele">
+          <span class="statistika-etikete">Paskolintos knygos</span>
+          <strong class="statistika-reiksme paskolinta"><%= stats.paskolintuKnygu %></strong>
+        </div>
+        <div class="statistika-kortele">
+          <span class="statistika-etikete">Prieinamumo rodiklis</span>
+          <strong class="statistika-reiksme"><%= stats.prieinamumoProcentas %>%</strong>
+        </div>
+        <div class="statistika-kortele">
+          <span class="statistika-etikete">Vidutiniai leidimo metai</span>
+          <strong class="statistika-reiksme"><%= stats.vidutiniaiMetai || '–' %></strong>
+        </div>
+        <div class="statistika-kortele">
+          <span class="statistika-etikete">Autorių / Žanrų</span>
+          <strong class="statistika-reiksme"><%= stats.autoriuKiekis %> / <%= stats.zanruKiekis %></strong>
+        </div>
+      </div>
+      <p class="pastaba">
+        Prieinamumo rodiklis apskaičiuojamas pagal formulę:
+        <code>(prieinamų knygų skaičius / viso knygų) × 100%</code>.
+        <% if (stats.seniausiMetai && stats.naujausiMetai) { %>
+          Leidimo metų intervalas kataloge: nuo <strong><%= stats.seniausiMetai %></strong> iki <strong><%= stats.naujausiMetai %></strong> m.
+        <% } %>
+      </p>
+    </section>
+
+    <section aria-labelledby="zanru-ataskaita-antraste">
+      <h2 id="zanru-ataskaita-antraste">Pasiskirstymas pagal žanrus</h2>
+      <div class="lentele-apvalkalas">
+        <table class="lentele">
+          <thead>
+            <tr>
+              <th>Žanras</th>
+              <th>Viso knygų</th>
+              <th>Prieinamos</th>
+              <th>Paskolintos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% stats.pagalZanrus.forEach(function(z) { %>
+              <tr>
+                <td><%= z.zanro_pavadinimas %></td>
+                <td><%= z.viso %></td>
+                <td><%= z.prieinama %></td>
+                <td><%= z.paskolinta %></td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="veiksmai-inline ataskaitos-veiksmai">
+      <button type="button" class="mygtukas" onclick="window.print()">Spausdinti / Išsaugoti PDF</button>
+      <a class="mygtukas mygtukas-antrinis" href="/statistika/csv">Atsisiųsti CSV</a>
+    </div>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>

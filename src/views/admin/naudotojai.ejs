@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Naudotojų valdymas | Knygų suvestinė</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <main>
+    <h1>Naudotojų valdymas</h1>
+    <p class="pastaba">Tik administratoriai gali kurti naujas paskyras ir jas šalinti.</p>
+
+    <% if (pranesimas) { %>
+      <p class="pranesimas <%= pranesimas.tipas %>" role="<%= pranesimas.tipas === 'klaida' ? 'alert' : 'status' %>"><%= pranesimas.tekstas %></p>
+    <% } %>
+
+    <section aria-labelledby="naujas-naudotojas-antraste">
+      <h2 id="naujas-naudotojas-antraste">Sukurti naują paskyrą</h2>
+      <form class="forma" method="post" action="/admin/naudotojai/naujas">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="laukas">
+          <label for="naudotojo-vardas">Vardas</label>
+          <input type="text" id="naudotojo-vardas" name="vardas" required minlength="3" maxlength="50">
+        </div>
+        <div class="laukas">
+          <label for="naudotojo-slaptazodis">Pradinis slaptažodis (mažiausiai <%= minSlaptazodzio %> simboliai)</label>
+          <input type="password" id="naudotojo-slaptazodis" name="slaptazodis" required minlength="<%= minSlaptazodzio %>" maxlength="72">
+        </div>
+        <div class="laukas">
+          <label for="naudotojo-role">Vaidmuo</label>
+          <select id="naudotojo-role" name="rolesId" required>
+            <% roles.forEach(function(r) { %>
+              <option value="<%= r.roles_id %>" <%= r.roles_pavadinimas === 'Skaitytojas' ? 'selected' : '' %>><%= r.roles_pavadinimas %></option>
+            <% }); %>
+          </select>
+        </div>
+        <div class="laukas-varnele">
+          <input type="checkbox" id="turiKeisti" name="turiKeisti" value="1" checked>
+          <label for="turiKeisti">Reikalauti pakeisti slaptažodį pirmą kartą prisijungus</label>
+        </div>
+        <div class="veiksmai">
+          <button type="submit" class="mygtukas">Sukurti paskyrą</button>
+        </div>
+      </form>
+    </section>
+
+    <section aria-labelledby="naudotoju-sarasas-antraste">
+      <h2 id="naudotoju-sarasas-antraste">Esamos paskyros (<%= naudotojai.length %>)</h2>
+      <div class="lentele-apvalkalas">
+        <table class="lentele">
+          <thead>
+            <tr>
+              <th>Vardas</th>
+              <th>Vaidmuo</th>
+              <th>Veiksmai</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% naudotojai.forEach(function(n) { %>
+              <tr>
+                <td><%= n.vardas %><%= n.naudotojo_id === user.id ? ' (jūs)' : '' %></td>
+                <td><%= n.roles_pavadinimas %></td>
+                <td>
+                  <% if (n.naudotojo_id === user.id) { %>
+                    <span class="pastaba">Dabartinė paskyra</span>
+                  <% } else { %>
+                    <form method="post" action="/admin/naudotojai/<%= n.naudotojo_id %>/istrinti" onsubmit="return confirm('Ar tikrai norite ištrinti paskyrą „<%= n.vardas %>“?');">
+                      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                      <button type="submit" class="mygtukas mygtukas-pavojus mygtukas-mazas">Ištrinti</button>
+                    </form>
+                  <% } %>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

@@ -166,3 +166,194 @@ nav a { margin-right: 1rem; }
   text-decoration: underline;
   cursor: pointer;
 }
+
+/* ---- Administravimo sąsaja ---- */
+.puslapio-antraste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+.puslapio-antraste h1 { margin: 0; }
+
+.mygtukas-antrinis {
+  background: #fff;
+  color: var(--akcentas);
+  border: 1px solid var(--akcentas);
+}
+.mygtukas-antrinis:hover {
+  background: #f2ebe4;
+}
+
+.mygtukas-pavojus {
+  background: var(--paskolinta);
+}
+.mygtukas-pavojus:hover {
+  background: #6b1f1f;
+}
+
+.mygtukas-mazas {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.9rem;
+}
+
+.veiksmai-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.veiksmai-inline form { margin: 0; }
+
+.korteles-veiksmai { margin-top: 0.75rem; }
+.knygos-veiksmai { margin-top: 1rem; }
+
+.lentele-apvalkalas {
+  overflow-x: auto;
+  background: var(--kortele);
+  border: 1px solid var(--linija);
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+
+.lentele {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.lentele th, .lentele td {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--linija);
+}
+.lentele th {
+  background: #f2eee7;
+  font-weight: 600;
+}
+.lentele tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-tinklelis {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 720px) {
+  .admin-tinklelis { grid-template-columns: repeat(2, 1fr); }
+}
+
+.admin-sarasas {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background: var(--kortele);
+  border: 1px solid var(--linija);
+  border-radius: 8px;
+}
+.admin-sarasas li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--linija);
+}
+.admin-sarasas li:last-child { border-bottom: 0; }
+.admin-sarasas form { margin: 0; }
+
+.pastaba {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+nav a.aktyvus {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.laukas-varnele {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.laukas-varnele input {
+  width: auto;
+}
+
+/* ---- Katalogo rodinio jungiklis (slapukas) ---- */
+.katalogo-juosta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin: 1rem 0;
+}
+.katalogo-juosta .rezultatu-kiekis { margin: 0; }
+
+.rodinio-jungiklis {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.rodinio-jungiklis a {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--linija);
+  border-radius: 6px;
+  background: var(--kortele);
+  text-decoration: none;
+}
+.rodinio-jungiklis a.aktyvus {
+  background: var(--akcentas);
+  border-color: var(--akcentas);
+  color: #fff;
+}
+
+/* ---- Statistika ir spausdinimas ---- */
+.statistika-tinklelis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.statistika-kortele {
+  background: var(--kortele);
+  border: 1px solid var(--linija);
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.statistika-etikete {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.statistika-reiksme {
+  font-size: 1.5rem;
+}
+.statistika-reiksme.prieinama { color: var(--prieinama); }
+.statistika-reiksme.paskolinta { color: var(--paskolinta); }
+
+@media print {
+  body { background: #fff; color: #000; }
+  .svetaines-antraste nav,
+  .ataskaitos-veiksmai,
+  .svetaines-poraste {
+    display: none;
+  }
+  .svetaines-antraste, main {
+    max-width: 100%;
+    padding: 0;
+  }
+  .lentele-apvalkalas {
+    overflow: visible;
+    border: 1px solid #999;
+  }
+}

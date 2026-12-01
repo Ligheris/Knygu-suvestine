@@ -2,9 +2,14 @@
   <a class="logotipas" href="/">Knygų suvestinė</a>
   <% if (locals.user) { %>
     <nav aria-label="Pagrindinė navigacija">
-      <a href="/">Pradžia</a>
-      <a href="/katalogas">Katalogas</a>
-      <a href="/paskyra">Mano paskyra</a>
+      <a href="/" class="<%= locals.currentPath === '/' ? 'aktyvus' : '' %>" <%- locals.currentPath === '/' ? 'aria-current="page"' : '' %>>Pradžia</a>
+      <a href="/katalogas" class="<%= locals.currentPath === '/katalogas' || locals.currentPath?.startsWith('/knyga/') ? 'aktyvus' : '' %>" <%- locals.currentPath === '/katalogas' ? 'aria-current="page"' : '' %>>Katalogas</a>
+      <a href="/statistika" class="<%= locals.currentPath === '/statistika' ? 'aktyvus' : '' %>" <%- locals.currentPath === '/statistika' ? 'aria-current="page"' : '' %>>Statistika</a>
+      <% if (locals.user.role === 'Administratorius') { %>
+        <a href="/admin/knygos" class="<%= locals.currentPath?.startsWith('/admin/knygos') ? 'aktyvus' : '' %>" <%- locals.currentPath === '/admin/knygos' ? 'aria-current="page"' : '' %>>Knygų valdymas</a>
+        <a href="/admin/naudotojai" class="<%= locals.currentPath?.startsWith('/admin/naudotojai') ? 'aktyvus' : '' %>" <%- locals.currentPath === '/admin/naudotojai' ? 'aria-current="page"' : '' %>>Naudotojai</a>
+      <% } %>
+      <a href="/paskyra" class="<%= locals.currentPath === '/paskyra' ? 'aktyvus' : '' %>" <%- locals.currentPath === '/paskyra' ? 'aria-current="page"' : '' %>>Mano paskyra</a>
       <form class="atsijungimas" method="post" action="/atsijungimas">
         <input type="hidden" name="_csrf" value="<%= locals.csrfToken %>">
         <button type="submit" class="nuorodos-mygtukas">Atsijungti (<%= locals.user.vardas %>)</button>
