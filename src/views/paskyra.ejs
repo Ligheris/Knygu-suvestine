@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mano paskyra | Knygų suvestinė</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+  <main>
+    <h1>Mano paskyra</h1>
+
+    <% if (pranesimas) { %>
+      <p class="pranesimas <%= pranesimas.tipas %>" role="<%= pranesimas.tipas === 'klaida' ? 'alert' : 'status' %>"><%= pranesimas.tekstas %></p>
+    <% } %>
+
+    <% if (user.turiKeisti) { %>
+      <p class="pranesimas info" role="status">Pirmą kartą prisijungėte su pradiniu slaptažodžiu. Prieš tęsdami pasirinkite naują slaptažodį.</p>
+    <% } %>
+
+    <p>Vaidmuo: <strong><%= user.role %></strong></p>
+
+    <h2>Keisti vardą</h2>
+    <form class="forma" method="post" action="/paskyra/vardas">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="laukas">
+        <label for="vardas">Vardas</label>
+        <input type="text" id="vardas" name="vardas" value="<%= user.vardas %>" required minlength="3" maxlength="50" autocomplete="username">
+      </div>
+      <div class="veiksmai">
+        <button type="submit" class="mygtukas">Išsaugoti vardą</button>
+      </div>
+    </form>
+
+    <h2>Keisti slaptažodį</h2>
+    <form class="forma" method="post" action="/paskyra/slaptazodis">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="laukas">
+        <label for="dabartinis">Dabartinis slaptažodis</label>
+        <input type="password" id="dabartinis" name="dabartinis" required autocomplete="current-password">
+      </div>
+      <div class="laukas">
+        <label for="naujas">Naujas slaptažodis (mažiausiai <%= minSlaptazodzio %> simboliai)</label>
+        <input type="password" id="naujas" name="naujas" required minlength="<%= minSlaptazodzio %>" maxlength="72" autocomplete="new-password">
+      </div>
+      <div class="laukas">
+        <label for="pakartotas">Pakartokite naują slaptažodį</label>
+        <input type="password" id="pakartotas" name="pakartotas" required minlength="<%= minSlaptazodzio %>" maxlength="72" autocomplete="new-password">
+      </div>
+      <div class="veiksmai">
+        <button type="submit" class="mygtukas">Pakeisti slaptažodį</button>
+      </div>
+    </form>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>

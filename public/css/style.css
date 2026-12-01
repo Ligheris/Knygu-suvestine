@@ -103,6 +103,18 @@ nav a { margin-right: 1rem; }
 .busena.prieinama { color: var(--prieinama); }
 .busena.paskolinta { color: var(--paskolinta); }
 
+@media (min-width: 600px) {
+  .paieska { grid-template-columns: repeat(2, 1fr); }
+  .veiksmai { grid-column: 1 / -1; }
+  .kortelės { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 900px) {
+  .paieska { grid-template-columns: repeat(3, 1fr); }
+  .kortelės { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---- Knygos kortelė ---- */
 .duomenys {
   display: grid;
   grid-template-columns: 1fr;
@@ -116,14 +128,41 @@ nav a { margin-right: 1rem; }
 .duomenys dd { margin: 0 0 0.5rem; }
 
 @media (min-width: 600px) {
-  .paieska { grid-template-columns: repeat(2, 1fr); }
-  .veiksmai { grid-column: 1 / -1; }
-  .kortelės { grid-template-columns: repeat(2, 1fr); }
   .duomenys { grid-template-columns: 12rem 1fr; }
   .duomenys dd { margin: 0; }
 }
 
-@media (min-width: 900px) {
-  .paieska { grid-template-columns: repeat(3, 1fr); }
-  .kortelės { grid-template-columns: repeat(3, 1fr); }
+/* ---- Formos ir pranešimai ---- */
+.forma {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 28rem;
+  background: var(--kortele);
+  border: 1px solid var(--linija);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.pranesimas {
+  max-width: 28rem;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  border: 1px solid;
+  background: var(--kortele);
+}
+.pranesimas.klaida { border-color: var(--paskolinta); color: var(--paskolinta); }
+.pranesimas.sekme { border-color: var(--prieinama); color: var(--prieinama); }
+.pranesimas.info { border-color: var(--akcentas); color: var(--akcentas-tamsus); }
+
+/* ---- Atsijungimo mygtukas antraštėje ---- */
+.atsijungimas { display: inline; }
+.nuorodos-mygtukas {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--akcentas);
+  text-decoration: underline;
+  cursor: pointer;
 }

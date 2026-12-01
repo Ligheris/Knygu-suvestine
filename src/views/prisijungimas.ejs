@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prisijungimas | Knygų suvestinė</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+  <main>
+    <h1>Prisijungimas</h1>
+
+    <% if (klaida) { %>
+      <p class="pranesimas klaida" role="alert"><%= klaida %></p>
+    <% } %>
+
+    <form class="forma" method="post" action="/prisijungimas">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="laukas">
+        <label for="vardas">Vardas</label>
+        <input type="text" id="vardas" name="vardas" value="<%= vardas %>" required autocomplete="username">
+      </div>
+      <div class="laukas">
+        <label for="slaptazodis">Slaptažodis</label>
+        <input type="password" id="slaptazodis" name="slaptazodis" required autocomplete="current-password">
+      </div>
+      <div class="veiksmai">
+        <button type="submit" class="mygtukas">Prisijungti</button>
+      </div>
+    </form>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>
