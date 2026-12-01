@@ -1,7 +1,14 @@
 <header class="svetaines-antraste">
   <a class="logotipas" href="/">Knygų suvestinė</a>
-  <nav aria-label="Pagrindinė navigacija">
-    <a href="/">Pradžia</a>
-    <a href="/katalogas">Katalogas</a>
-  </nav>
+  <% if (locals.user) { %>
+    <nav aria-label="Pagrindinė navigacija">
+      <a href="/">Pradžia</a>
+      <a href="/katalogas">Katalogas</a>
+      <a href="/paskyra">Mano paskyra</a>
+      <form class="atsijungimas" method="post" action="/atsijungimas">
+        <input type="hidden" name="_csrf" value="<%= locals.csrfToken %>">
+        <button type="submit" class="nuorodos-mygtukas">Atsijungti (<%= locals.user.vardas %>)</button>
+      </form>
+    </nav>
+  <% } %>
 </header>
