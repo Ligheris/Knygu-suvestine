@@ -29,10 +29,14 @@ function getUsers() {
   `).all();
 }
 
-function createUser({ vardas, slaptazodzioHash, rolesId }) {
+function getRoles() {
+  return db.prepare('SELECT roles_id, roles_pavadinimas FROM Roles ORDER BY roles_id').all();
+}
+
+function createUser({ vardas, slaptazodzioHash, rolesId, turiKeisti = 0 }) {
   return db.prepare(
-    'INSERT INTO Naudotojai (vardas, slaptazodzio_hash, roles_id) VALUES (?, ?, ?)'
-  ).run(vardas, slaptazodzioHash, rolesId).lastInsertRowid;
+    'INSERT INTO Naudotojai (vardas, slaptazodzio_hash, roles_id, turi_keisti_slaptazodi) VALUES (?, ?, ?, ?)'
+  ).run(vardas, slaptazodzioHash, rolesId, turiKeisti ? 1 : 0).lastInsertRowid;
 }
 
 function updatePassword(id, slaptazodzioHash) {
@@ -69,6 +73,6 @@ function deleteUser(id) {
 }
 
 module.exports = {
-  findByName, getUserById, getUsers, createUser,
+  findByName, getUserById, getUsers, getRoles, createUser,
   updatePassword, resetPassword, updateName, countAdmins, updateRole, deleteUser
 };

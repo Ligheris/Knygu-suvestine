@@ -9,7 +9,16 @@
 <body>
   <%- include('partials/header') %>
   <main>
-    <h1>Knygų katalogas</h1>
+    <div class="puslapio-antraste">
+      <h1>Knygų katalogas</h1>
+      <% if (user && user.role === 'Administratorius') { %>
+        <a class="mygtukas" href="/admin/knygos/nauja">+ Pridėti knygą</a>
+      <% } %>
+    </div>
+
+    <% if (locals.pranesimas) { %>
+      <p class="pranesimas <%= pranesimas.tipas %>" role="<%= pranesimas.tipas === 'klaida' ? 'alert' : 'status' %>"><%= pranesimas.tekstas %></p>
+    <% } %>
 
     <form class="paieska" method="get" action="/katalogas">
       <div class="laukas">
@@ -43,10 +52,62 @@
       </div>
     </form>
 
-    <p class="rezultatu-kiekis">Rasta knygų: <%= knygos.length %></p>
+    <div class="katalogo-juosta">
+      <p class="rezultatu-kiekis">Rasta knygų: <%= knygos.length %></p>
+      <div class="rodinio-jungiklis" aria-label="Sąrašo rodinys">
+        <span>Rodinys:</span>
+        <a href="/katalogas?<%= new URLSearchParams({ ...filtrai, rodinys: 'korteles' }).toString() %>" class="<%= rodinys === 'korteles' ? 'aktyvus' : '' %>">Kortelės</a>
+        <a href="/katalogas?<%= new URLSearchParams({ ...filtrai, rodinys: 'lentele' }).toString() %>" class="<%= rodinys === 'lentele' ? 'aktyvus' : '' %>">Lentelė</a>
+      </div>
+    </div>
 
     <% if (knygos.length === 0) { %>
       <p>Pagal pasirinktus kriterijus knygų nerasta.</p>
+    <% } else if (rodinys === 'lentele') { %>
+      <div class="lentele-apvalkalas">
+        <table class="lentele">
+          <thead>
+            <tr>
+              <th>Pavadinimas</th>
+              <th>Autorius</th>
+              <th>Žanras</th>
+              <th>Metai</th>
+              <th>Būsena</th>
+              <% if (user && user.role === 'Administratorius') { %>
+                <th>Veiksmai</th>
+              <% } %>
+            </tr>
+          </thead>
+          <tbody>
+            <% knygos.forEach(function(k) { %>
+              <tr>
+                <td><a href="/knyga/<%= k.knygos_id %>"><%= k.pavadinimas %></a></td>
+                <td><%= k.autoriaus_vardas %> <%= k.autoriaus_pavarde %></td>
+                <td><%= k.zanro_pavadinimas %></td>
+                <td><%= k.leidimo_metai %></td>
+                <td><span class="busena <%= k.prieinama ? 'prieinama' : 'paskolinta' %>"><%= k.prieinama ? 'Prieinama' : 'Paskolinta' %></span></td>
+                <% if (user && user.role === 'Administratorius') { %>
+                  <td>
+                    <div class="veiksmai-inline">
+                      <form method="post" action="/admin/knygos/<%= k.knygos_id %>/busena">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <input type="hidden" name="gristi" value="katalogas">
+                        <button type="submit" class="mygtukas mygtukas-antrinis mygtukas-mazas"><%= k.prieinama ? 'Paskolinti' : 'Grąžinti' %></button>
+                      </form>
+                      <a class="mygtukas mygtukas-antrinis mygtukas-mazas" href="/admin/knygos/<%= k.knygos_id %>/redaguoti">Redaguoti</a>
+                      <form method="post" action="/admin/knygos/<%= k.knygos_id %>/istrinti" onsubmit="return confirm('Ar tikrai norite ištrinti knygą „<%= k.pavadinimas %>“?');">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <input type="hidden" name="gristi" value="katalogas">
+                        <button type="submit" class="mygtukas mygtukas-pavojus mygtukas-mazas">Ištrinti</button>
+                      </form>
+                    </div>
+                  </td>
+                <% } %>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
     <% } else { %>
       <div class="kortelės">
         <% knygos.forEach(function(k) { %>
@@ -55,6 +116,21 @@
             <p><%= k.autoriaus_vardas %> <%= k.autoriaus_pavarde %></p>
             <p>Leidimo metai: <%= k.leidimo_metai %> | <%= k.zanro_pavadinimas %></p>
             <p class="busena <%= k.prieinama ? 'prieinama' : 'paskolinta' %>"><%= k.prieinama ? 'Prieinama' : 'Paskolinta' %></p>
+            <% if (user && user.role === 'Administratorius') { %>
+              <div class="veiksmai-inline korteles-veiksmai">
+                <form method="post" action="/admin/knygos/<%= k.knygos_id %>/busena">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <input type="hidden" name="gristi" value="katalogas">
+                  <button type="submit" class="mygtukas mygtukas-antrinis mygtukas-mazas"><%= k.prieinama ? 'Paskolinti' : 'Grąžinti' %></button>
+                </form>
+                <a class="mygtukas mygtukas-antrinis mygtukas-mazas" href="/admin/knygos/<%= k.knygos_id %>/redaguoti">Redaguoti</a>
+                <form method="post" action="/admin/knygos/<%= k.knygos_id %>/istrinti" onsubmit="return confirm('Ar tikrai norite ištrinti knygą „<%= k.pavadinimas %>“?');">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <input type="hidden" name="gristi" value="katalogas">
+                  <button type="submit" class="mygtukas mygtukas-pavojus mygtukas-mazas">Ištrinti</button>
+                </form>
+              </div>
+            <% } %>
           </article>
         <% }); %>
       </div>

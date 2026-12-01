@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= rezimas === 'redaguoti' ? 'Redaguoti knygą' : 'Pridėti knygą' %> | Knygų suvestinė</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <main>
+    <p><a href="/admin/knygos">← Atgal į knygų valdymą</a></p>
+    <h1><%= rezimas === 'redaguoti' ? 'Redaguoti knygą' : 'Pridėti naują knygą' %></h1>
+
+    <% if (klaida) { %>
+      <p class="pranesimas klaida" role="alert"><%= klaida %></p>
+    <% } %>
+
+    <form class="forma" method="post" action="<%= rezimas === 'redaguoti' ? '/admin/knygos/' + knygosId + '/redaguoti' : '/admin/knygos/nauja' %>">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <div class="laukas">
+        <label for="pavadinimas">Pavadinimas</label>
+        <input type="text" id="pavadinimas" name="pavadinimas" value="<%= forma.pavadinimas %>" required maxlength="200">
+      </div>
+
+      <div class="laukas">
+        <label for="isbn">ISBN</label>
+        <input type="text" id="isbn" name="isbn" value="<%= forma.isbn %>" required maxlength="13">
+      </div>
+
+      <div class="laukas">
+        <label for="leidimoMetai">Leidimo metai</label>
+        <input type="number" id="leidimoMetai" name="leidimoMetai" value="<%= forma.leidimoMetai %>" required min="1" max="<%= new Date().getFullYear() + 1 %>">
+      </div>
+
+      <div class="laukas">
+        <label for="autoriausId">Autorius</label>
+        <select id="autoriausId" name="autoriausId" required>
+          <option value="">Pasirinkite autorių</option>
+          <% autoriai.forEach(function(a) { %>
+            <option value="<%= a.autoriaus_id %>" <%= Number(forma.autoriausId) === a.autoriaus_id ? 'selected' : '' %>><%= a.vardas %> <%= a.pavarde %></option>
+          <% }); %>
+        </select>
+      </div>
+
+      <div class="laukas">
+        <label for="zanroId">Žanras</label>
+        <select id="zanroId" name="zanroId" required>
+          <option value="">Pasirinkite žanrą</option>
+          <% zanrai.forEach(function(z) { %>
+            <option value="<%= z.zanro_id %>" <%= Number(forma.zanroId) === z.zanro_id ? 'selected' : '' %>><%= z.zanro_pavadinimas %></option>
+          <% }); %>
+        </select>
+      </div>
+
+      <div class="veiksmai">
+        <button type="submit" class="mygtukas"><%= rezimas === 'redaguoti' ? 'Išsaugoti pakeitimus' : 'Pridėti knygą' %></button>
+        <a href="<%= rezimas === 'redaguoti' ? '/knyga/' + knygosId : '/admin/knygos' %>">Atšaukti</a>
+      </div>
+    </form>
+
+    <p class="pastaba">Trūksta autoriaus ar žanro? Juos galite pridėti <a href="/admin/knygos">knygų valdymo puslapyje</a>.</p>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

@@ -11,6 +11,11 @@
   <main>
     <p><a href="/katalogas">← Atgal į katalogą</a></p>
     <h1><%= knyga.pavadinimas %></h1>
+
+    <% if (locals.pranesimas) { %>
+      <p class="pranesimas <%= pranesimas.tipas %>" role="<%= pranesimas.tipas === 'klaida' ? 'alert' : 'status' %>"><%= pranesimas.tekstas %></p>
+    <% } %>
+
     <dl class="duomenys">
       <dt>Autorius</dt>
       <dd><%= knyga.autoriaus_vardas %> <%= knyga.autoriaus_pavarde %></dd>
@@ -23,6 +28,22 @@
       <dt>Būsena</dt>
       <dd class="busena <%= knyga.prieinama ? 'prieinama' : 'paskolinta' %>"><%= knyga.prieinama ? 'Prieinama' : 'Paskolinta' %></dd>
     </dl>
+
+    <% if (user && user.role === 'Administratorius') { %>
+      <div class="veiksmai-inline knygos-veiksmai">
+        <form method="post" action="/admin/knygos/<%= knyga.knygos_id %>/busena">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <input type="hidden" name="gristi" value="knyga">
+          <button type="submit" class="mygtukas mygtukas-antrinis"><%= knyga.prieinama ? 'Pažymėti kaip paskolintą' : 'Pažymėti kaip grąžintą' %></button>
+        </form>
+        <a class="mygtukas" href="/admin/knygos/<%= knyga.knygos_id %>/redaguoti">Redaguoti knygą</a>
+        <form method="post" action="/admin/knygos/<%= knyga.knygos_id %>/istrinti" onsubmit="return confirm('Ar tikrai norite ištrinti knygą „<%= knyga.pavadinimas %>“?');">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <input type="hidden" name="gristi" value="knyga">
+          <button type="submit" class="mygtukas mygtukas-pavojus">Ištrinti knygą</button>
+        </form>
+      </div>
+    <% } %>
   </main>
   <%- include('partials/footer') %>
 </body>

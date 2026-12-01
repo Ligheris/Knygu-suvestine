@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knygų valdymas | Knygų suvestinė</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <main>
+    <div class="puslapio-antraste">
+      <h1>Knygų valdymas</h1>
+      <a class="mygtukas" href="/admin/knygos/nauja">+ Pridėti knygą</a>
+    </div>
+
+    <% if (pranesimas) { %>
+      <p class="pranesimas <%= pranesimas.tipas %>" role="<%= pranesimas.tipas === 'klaida' ? 'alert' : 'status' %>"><%= pranesimas.tekstas %></p>
+    <% } %>
+
+    <section aria-labelledby="knygu-sarasas-antraste">
+      <h2 id="knygu-sarasas-antraste">Knygos (<%= knygos.length %>)</h2>
+      <% if (knygos.length === 0) { %>
+        <p>Kataloge kol kas nėra knygų.</p>
+      <% } else { %>
+        <div class="lentele-apvalkalas">
+          <table class="lentele">
+            <thead>
+              <tr>
+                <th>Pavadinimas</th>
+                <th>Autorius</th>
+                <th>Žanras</th>
+                <th>Metai</th>
+                <th>ISBN</th>
+                <th>Būsena</th>
+                <th>Veiksmai</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% knygos.forEach(function(k) { %>
+                <tr>
+                  <td><a href="/knyga/<%= k.knygos_id %>"><%= k.pavadinimas %></a></td>
+                  <td><%= k.autoriaus_vardas %> <%= k.autoriaus_pavarde %></td>
+                  <td><%= k.zanro_pavadinimas %></td>
+                  <td><%= k.leidimo_metai %></td>
+                  <td><%= k.ISBN %></td>
+                  <td><span class="busena <%= k.prieinama ? 'prieinama' : 'paskolinta' %>"><%= k.prieinama ? 'Prieinama' : 'Paskolinta' %></span></td>
+                  <td>
+                    <div class="veiksmai-inline">
+                      <form method="post" action="/admin/knygos/<%= k.knygos_id %>/busena">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <button type="submit" class="mygtukas mygtukas-antrinis mygtukas-mazas"><%= k.prieinama ? 'Paskolinti' : 'Grąžinti' %></button>
+                      </form>
+                      <a class="mygtukas mygtukas-antrinis mygtukas-mazas" href="/admin/knygos/<%= k.knygos_id %>/redaguoti">Redaguoti</a>
+                      <form method="post" action="/admin/knygos/<%= k.knygos_id %>/istrinti" onsubmit="return confirm('Ar tikrai norite ištrinti knygą „<%= k.pavadinimas %>“?');">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <button type="submit" class="mygtukas mygtukas-pavojus mygtukas-mazas">Ištrinti</button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </section>
+
+    <div class="admin-tinklelis">
+      <section aria-labelledby="autoriai-antraste">
+        <h2 id="autoriai-antraste">Autoriai</h2>
+        <form class="forma" method="post" action="/admin/autoriai/naujas">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <div class="laukas">
+            <label for="autoriaus-vardas">Vardas</label>
+            <input type="text" id="autoriaus-vardas" name="vardas" required maxlength="100">
+          </div>
+          <div class="laukas">
+            <label for="autoriaus-pavarde">Pavardė</label>
+            <input type="text" id="autoriaus-pavarde" name="pavarde" required maxlength="100">
+          </div>
+          <div class="veiksmai">
+            <button type="submit" class="mygtukas">Pridėti autorių</button>
+          </div>
+        </form>
+
+        <ul class="admin-sarasas">
+          <% autoriai.forEach(function(a) { %>
+            <li>
+              <span><%= a.vardas %> <%= a.pavarde %></span>
+              <form method="post" action="/admin/autoriai/<%= a.autoriaus_id %>/istrinti" onsubmit="return confirm('Ištrinti autorių „<%= a.vardas %> <%= a.pavarde %>“?');">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button type="submit" class="mygtukas mygtukas-pavojus mygtukas-mazas">Ištrinti</button>
+              </form>
+            </li>
+          <% }); %>
+        </ul>
+      </section>
+
+      <section aria-labelledby="zanrai-antraste">
+        <h2 id="zanrai-antraste">Žanrai</h2>
+        <form class="forma" method="post" action="/admin/zanrai/naujas">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <div class="laukas">
+            <label for="zanro-pavadinimas">Žanro pavadinimas</label>
+            <input type="text" id="zanro-pavadinimas" name="zanroPavadinimas" required maxlength="50">
+          </div>
+          <div class="veiksmai">
+            <button type="submit" class="mygtukas">Pridėti žanrą</button>
+          </div>
+        </form>
+
+        <ul class="admin-sarasas">
+          <% zanrai.forEach(function(z) { %>
+            <li>
+              <span><%= z.zanro_pavadinimas %></span>
+              <form method="post" action="/admin/zanrai/<%= z.zanro_id %>/istrinti" onsubmit="return confirm('Ištrinti žanrą „<%= z.zanro_pavadinimas %>“?');">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button type="submit" class="mygtukas mygtukas-pavojus mygtukas-mazas">Ištrinti</button>
+              </form>
+            </li>
+          <% }); %>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>
