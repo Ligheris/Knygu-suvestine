@@ -367,3 +367,62 @@ nav a.aktyvus {
     border: 1px solid #999;
   }
 }
+/* ---- Patobulinimai ---- */
+/* ---- Knygų kortelių dizainas ---- */
+.kortelė {
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: all 0.25s ease;
+}
+
+.kortelė:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+/* ---- Mygtukų paspaudimo efektas ---- */
+.mygtukas:active {
+  transform: scale(0.96);
+}
+.mygtukas {
+  transition: all 0.2s ease;
+}
+/* ---- Lentelių patobulinimai ---- */
+.lentele tbody tr {
+  transition: background-color 0.2s ease;
+}
+.lentele tbody tr:nth-child(even) {
+  background: #faf8f4;
+}
+.lentele tbody tr:hover {
+  background: #f0e8de;
+}
+/* ---- Knygų būsenų žymėjimas ---- */
+.busena {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+.busena.prieinama {
+  background: #e2f2e6;
+  color: var(--prieinama);
+}
+.busena.paskolinta {
+  background: #f8e5e5;
+  color: var(--paskolinta);
+}
+/* ---- Švelnus turinio pasirodymas ---- */
+@keyframes atsiradimas {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+main {
+  animation: atsiradimas 0.4s ease;
+}
+
