@@ -39,6 +39,32 @@ Mažos bibliotekos knygų katalogo, paieškos, statistikos ir administravimo ži
    ```
 6. Atidarykite naršyklėje: `http://localhost:3000`
 
+## Galimų diegimo problemų sprendimas
+1. Nepavyksta įvykdyti npm install
+   Jeigu diegiant projekto paketus pasirodo klaida:
+   ```bash
+   Could not find any Python installation to use
+   ```
+   arba klaida, susijusi su `better-sqlite3` ir `node-gyp`, gali būti, kad kompiuteryje nėra tinkamai įdiegtos Python aplinkos.
+2. Sprendimo eiga (Windows):
+   1. Atsisiųskite Python 3.12 (64-bit) iš oficialios svetainės: https://www.python.org/downloads/release/python-31210/
+   2. Puslapio skiltyje „Files“ pasirinkite Windows installer (64-bit).
+   3. Paleidę diegimo programą, pažymėkite varnelę Add python.exe to PATH.
+   4. Paspauskite Install Now ir palaukite, kol diegimas bus baigtas.
+   5. Uždarykite ir iš naujo atidarykite Powershell, arba VS Code terminalą.
+   6. Patikrinkite, ar Python įdiegtas:
+   ```bash
+   python --version
+   ```
+   Turėtų būti rodoma Python versija, pavyzdžiui:
+   ```bash
+   Python 3.12.10
+   ```
+   7. Grįžkite į projekto aplanką ir pakartokite:
+   ```bash
+   npm install
+   ```
+
 ## Prisijungimas ir pradinė paskyra
 
 Svetainėje nėra viešos registracijos – naujas paskyras kuria tik administratorius.
